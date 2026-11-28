@@ -6,6 +6,7 @@ import { payloadKeys } from "./payloadKeys";
 import { correctChartDatetimeEnd } from "./correctChartDatetimeEnd";
 import { math, isNumber } from "@nameer/utils";
 import { injectPriceLevels } from "./injectPriceLevels";
+import { injectTradeSma } from "./injectTradeSma";
 import settings from "./settings.json";
 
 const seriesKeyCache = new Map();
@@ -193,6 +194,8 @@ export async function wsj(_symbol, timeframe, extras) {
   );
 
   if (settings.priceLevels) injectPriceLevels(data.series);
+
+  if (isNumber(settings.tradeSma)) injectTradeSma(data.series);
 
   for (let i = 0; i < data.series.length; i++) {
     const curr = data.series[i] || {};

@@ -2,5 +2,6 @@
   "ema": false,
   "fibonacci": false,
   "priceLevels": false,
-  "color": false
+  "color": false,
+  "tradeSma": false
 }

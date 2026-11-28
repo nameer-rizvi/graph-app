@@ -1,6 +1,7 @@
 import { useDataStore } from "../hooks";
 import { useState } from "react";
 import { Chart } from "./Chart";
+import settings from "../wsj/settings.json";
 
 function initialize(configs = []) {
   return configs.map((c) => {
@@ -82,14 +83,14 @@ const defaultConfigs = [
       ["pressureSelling", "Selling", "#33691e", []],
     ],
   },
-  // {
-  //   show: true,
-  //   title: "Color: Green/Red",
-  //   seriesConfigs: [
-  //     ["sma10ColorGreen", "Green", "#33691e", []],
-  //     ["sma10ColorRed", "Red", "#880e4f", []],
-  //   ],
-  // },
+  settings.color && {
+    show: true,
+    title: "Color: Green/Red",
+    seriesConfigs: [
+      ["sma10ColorGreen", "Green", "#33691e", []],
+      ["sma10ColorRed", "Red", "#880e4f", []],
+    ],
+  },
 ];
 
 export function Charts() {
