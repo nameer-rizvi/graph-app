@@ -25,7 +25,7 @@ const modalStyle = {
 
 export function TimeframeSelectCustom({
   isModalOpen,
-  toggleModal,
+  setIsModalOpen,
   startDate,
   endDate,
   frequency,
@@ -36,7 +36,7 @@ export function TimeframeSelectCustom({
   return (
     <Modal
       open={isModalOpen}
-      onClose={toggleModal}
+      onClose={() => setIsModalOpen(false)}
       aria-labelledby="custom-timeframe-modal-title"
     >
       <Box

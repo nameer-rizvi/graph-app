@@ -30,13 +30,9 @@ export function TimeframeSelect() {
 
   if (!data.isReady) return;
 
-  function toggleModal() {
-    setIsModalOpen((curr) => !curr);
-  }
-
   function updateTimeframe(e) {
     if (e.target.value === "custom") {
-      toggleModal();
+      setIsModalOpen(true);
     } else {
       data.timeframe.update(e.target.value);
     }
@@ -85,7 +81,7 @@ export function TimeframeSelect() {
       </FormControl>
       <TimeframeSelectCustom
         isModalOpen={isModalOpen}
-        toggleModal={toggleModal}
+        setIsModalOpen={setIsModalOpen}
         startDate={startDate}
         endDate={endDate}
         frequency={frequency}
