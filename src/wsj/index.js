@@ -38,6 +38,10 @@ export async function wsj(_symbol, timeframe, extras) {
     },
   };
 
+  const custom = timeframe.startsWith("custom") ? timeframe.split(",") : [];
+
+  const step2Key = custom[3] || timeframe || "year";
+
   const step2 = {
     day: "PT5M",
     week: "PT15M",
@@ -47,7 +51,7 @@ export async function wsj(_symbol, timeframe, extras) {
     year10: "P14D",
     year20: "P1M",
     year50: "P2M",
-  }[timeframe || "year"];
+  }[step2Key];
 
   const timeframe2 = {
     day: "D1",
@@ -65,7 +69,13 @@ export async function wsj(_symbol, timeframe, extras) {
     json: JSON.stringify({
       EntitlementToken: option.headers["Dylan2010.EntitlementToken"],
       Step: step2,
-      timeframe: timeframe2,
+      timeframe: custom.length === 4 ? "custom" : timeframe2,
+      startDate: custom[1]
+        ? new Date(`${custom[1]} 7:00:00 PM`).getTime()
+        : undefined,
+      endDate: custom[2]
+        ? new Date(`${custom[2]}, 7:00:00 PM`).getTime()
+        : undefined,
       ShowPreMarket: true,
       ShowAfterHours: true,
       FilterClosedPoints: true,
@@ -133,7 +143,7 @@ export async function wsj(_symbol, timeframe, extras) {
     country: json.Series[0].CountryCode,
     series: [],
     step: step2,
-    timeframe: timeframe,
+    timeframe: step2Key,
     basePrice: json.Series[0].ExtraData.find((i) => {
       return i.Name === "PriorClose" || i.Name === "PriorOpen";
     })?.Value,
@@ -160,7 +170,7 @@ export async function wsj(_symbol, timeframe, extras) {
     });
   }
 
-  const isSma20 = ["year10", "year20", "year50"].includes(timeframe);
+  const isSma20 = ["year10", "year20", "year50"].includes(step2Key);
 
   data.series = pricehistory(data.series, {
     basePrice: data.basePrice,
