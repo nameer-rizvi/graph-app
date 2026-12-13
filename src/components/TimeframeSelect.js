@@ -38,6 +38,10 @@ export function TimeframeSelect() {
     }
   }
 
+  function handleClick(e) {
+    if (e.target.value === "custom") setIsModalOpen(true);
+  }
+
   const timeframes = [
     { label: "Day", value: "day" },
     { label: "Week [1]", value: "week" },
@@ -75,6 +79,7 @@ export function TimeframeSelect() {
               label={t.label}
               control={<Radio />}
               sx={{ minWidth: "max-content" }}
+              onClick={handleClick}
             />
           ))}
         </RadioGroup>

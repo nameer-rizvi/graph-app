@@ -91,7 +91,7 @@ const defaultConfigs = [
       ["sma10ColorRed", "Red", "#880e4f", []],
     ],
   },
-];
+].filter(Boolean);
 
 export function Charts() {
   const { defaultValue, value, update } = useDataStore(
